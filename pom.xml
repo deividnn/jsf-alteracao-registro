@@ -1,112 +1,234 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<!-- Manifesto Maven do projeto jsf-alteracao-registro modernizado para Java 25 LTS e Jakarta EE 11 -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Versão do modelo POM do Maven -->
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.dnn</groupId>
+    <!-- Coordenadas padronizadas do projeto -->
+    <groupId>com.deividnn</groupId>
     <artifactId>jsf-alteracao-registro</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <!-- Empacotamento como arquivo web WAR para deploy em Apache Tomcat 11 -->
     <packaging>war</packaging>
 
+    <!-- Nome e descrição legíveis do projeto -->
     <name>jsf-alteracao-registro</name>
+    <description>Aplicação Jakarta Faces + PrimeFaces + Hibernate + PostgreSQL para cadastro de produtos com auditoria de alterações.</description>
 
+    <!-- Propriedades centralizadas de codificação, compilação e versões de dependências/plugins -->
     <properties>
-        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
+        <!-- Codificação padrão UTF-8 para fontes e relatórios -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Alvo de compilação Java 25 LTS -->
+        <maven.compiler.release>25</maven.compiler.release>
+
+        <!-- Versões das dependências de produção -->
+        <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+        <jakarta.faces.version>4.1.21</jakarta.faces.version>
+        <weld.servlet.version>6.0.4.Final</weld.servlet.version>
+        <primefaces.version>16.0.3</primefaces.version>
+        <hibernate.version>7.4.17.Final</hibernate.version>
+        <postgresql.version>42.7.15</postgresql.version>
+
+        <!-- Versões das dependências de teste -->
+        <junit.version>6.1.3</junit.version>
+        <mockito.version>5.25.0</mockito.version>
+        <h2.version>2.5.252</h2.version>
+        <tomcat.embed.version>11.0.29</tomcat.embed.version>
+        <htmlunit.version>5.9.0</htmlunit.version>
+
+        <!-- Versões dos plugins Maven -->
+        <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
+        <maven.war.plugin.version>3.5.1</maven.war.plugin.version>
+        <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
+        <maven.failsafe.plugin.version>3.6.1</maven.failsafe.plugin.version>
     </properties>
-    
+
+    <!-- Gerenciamento de versões via BOM do JUnit Jupiter -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- BOM oficial do JUnit para alinhar todas as bibliotecas JUnit Jupiter -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Dependências de compilação, execução e testes -->
     <dependencies>
+        <!-- API Jakarta Servlet 6.1 fornecida pelo Apache Tomcat 11 em runtime -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${jakarta.servlet.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Implementação de referência do Jakarta Faces 4.1 (Mojarra) empacotada no WAR para Tomcat -->
         <dependency>
             <groupId>org.glassfish</groupId>
-            <artifactId>javax.faces</artifactId>
-            <version>2.2.8</version>
+            <artifactId>jakarta.faces</artifactId>
+            <version>${jakarta.faces.version}</version>
         </dependency>
+
+        <!-- Provedor CDI 4.1 (Weld Servlet Shaded) obrigatório para Jakarta Faces 4.1+ em servidores Servlet puros -->
+        <dependency>
+            <groupId>org.jboss.weld.servlet</groupId>
+            <artifactId>weld-servlet-shaded</artifactId>
+            <version>${weld.servlet.version}</version>
+        </dependency>
+
+        <!-- Biblioteca de componentes ricos PrimeFaces 16 (nativa Jakarta EE) -->
         <dependency>
             <groupId>org.primefaces</groupId>
             <artifactId>primefaces</artifactId>
-            <version>6.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.hibernate</groupId>
-            <artifactId>hibernate-entitymanager</artifactId>
-            <version>5.2.1.Final</version>
-        </dependency>
-        <dependency>
-            <groupId>org.hibernate</groupId>
-            <artifactId>hibernate-core</artifactId>
-            <version>5.2.1.Final</version>
-        </dependency>
-      
-        <!-- https://mvnrepository.com/artifact/mysql/mysql-connector-java -->
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>5.1.39</version>
+            <version>${primefaces.version}</version>
         </dependency>
 
+        <!-- ORM Hibernate 7 (implementa Jakarta Persistence 3.2, já inclui o antigo entitymanager) -->
         <dependency>
-            <groupId>javax</groupId>
-            <artifactId>javaee-web-api</artifactId>
-            <version>7.0</version>
-            <scope>provided</scope>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
+
+        <!-- Módulo Hibernate Envers 7 para auditoria automática de revisões com data/hora -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-envers</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
+
+        <!-- Driver JDBC oficial do PostgreSQL -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
+        </dependency>
+
+        <!-- JUnit Jupiter para testes unitários e integrados -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Mockito core para criação de mocks em testes unitários -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Integração do Mockito com JUnit Jupiter (@ExtendWith(MockitoExtension.class)) -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Banco relacional H2 em memória para testes integrados sem depender de banco externo -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>${h2.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Apache Tomcat 11 embarcado (núcleo) para subir o WAR real nos testes *IT -->
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-core</artifactId>
+            <version>${tomcat.embed.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Suporte JSP/EL do Tomcat 11 embarcado necessário para renderização Facelets/EL -->
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-jasper</artifactId>
+            <version>${tomcat.embed.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Suporte WebSocket do Tomcat 11 embarcado exigido pelo Jakarta Faces 4.1 -->
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-websocket</artifactId>
+            <version>${tomcat.embed.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Navegador headless HtmlUnit com suporte a JavaScript/AJAX para testes ponta a ponta -->
+        <dependency>
+            <groupId>org.htmlunit</groupId>
+            <artifactId>htmlunit</artifactId>
+            <version>${htmlunit.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
+    <!-- Configuração do ciclo de build, empacotamento e execução de testes -->
     <build>
+        <!-- Nome final do artefato WAR gerado em target/jsf-alteracao-registro.war -->
         <finalName>jsf-alteracao-registro</finalName>
         <plugins>
+            <!-- Plugin de compilação Java configurado para Java 25 LTS -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
+                <version>${maven.compiler.plugin.version}</version>
                 <configuration>
-                    <source>1.7</source>
-                    <target>1.7</target>
-                    <compilerArguments>
-                        <endorseddirs>${endorsed.dir}</endorseddirs>
-                    </compilerArguments>
+                    <release>${maven.compiler.release}</release>
                 </configuration>
             </plugin>
+
+            <!-- Plugin de empacotamento WAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
-                <version>2.3</version>
+                <version>${maven.war.plugin.version}</version>
                 <configuration>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                 </configuration>
             </plugin>
+
+            <!-- Plugin Surefire para execução dos testes unitários (*Test) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <version>2.6</version>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven.surefire.plugin.version}</version>
+            </plugin>
+
+            <!-- Plugin Failsafe para execução dos testes integrados (*IT) sobre o WAR empacotado -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>${maven.failsafe.plugin.version}</version>
+                <configuration>
+                    <!-- Passa o caminho da pasta/WAR empacotado para o Tomcat embarcado nos testes *IT -->
+                    <systemPropertyVariables>
+                        <war.dir>${project.build.directory}/${project.build.finalName}</war.dir>
+                    </systemPropertyVariables>
+                </configuration>
                 <executions>
                     <execution>
-                        <phase>validate</phase>
                         <goals>
-                            <goal>copy</goal>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
                         </goals>
-                        <configuration>
-                            <outputDirectory>${endorsed.dir}</outputDirectory>
-                            <silent>true</silent>
-                            <artifactItems>
-                                <artifactItem>
-                                    <groupId>javax</groupId>
-                                    <artifactId>javaee-endorsed-api</artifactId>
-                                    <version>7.0</version>
-                                    <type>jar</type>
-                                </artifactItem>
-                            </artifactItems>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>
         </plugins>
     </build>
-    <repositories>
-        <repository>
-            <url>http://repository.primefaces.org/</url>
-            <id>PrimeFaces-maven-lib</id>
-            <layout>default</layout>
-            <name>Repository for library PrimeFaces-maven-lib</name>
-        </repository>
-    </repositories>
 </project>
