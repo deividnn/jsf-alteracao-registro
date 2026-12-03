@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.deividnn.jsfalteracaoregistro.it.ProdutoFlowIT
--------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 91.73 s -- in com.deividnn.jsfalteracaoregistro.it.ProdutoFlowIT
