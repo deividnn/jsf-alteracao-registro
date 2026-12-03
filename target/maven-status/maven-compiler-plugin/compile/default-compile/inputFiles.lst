@@ -1,0 +1,5 @@
+/workspace/src/main/java/com/deividnn/jsfalteracaoregistro/bean/ProdutoBean.java
+/workspace/src/main/java/com/deividnn/jsfalteracaoregistro/config/HibernateUtil.java
+/workspace/src/main/java/com/deividnn/jsfalteracaoregistro/model/Produto.java
+/workspace/src/main/java/com/deividnn/jsfalteracaoregistro/model/ProdutoRevisao.java
+/workspace/src/main/java/com/deividnn/jsfalteracaoregistro/repository/ProdutoRepository.java

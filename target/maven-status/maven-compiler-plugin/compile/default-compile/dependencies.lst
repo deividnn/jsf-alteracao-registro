@@ -1,0 +1,10 @@
+classpath:/root/.m2/repository/jakarta/servlet/jakarta.servlet-api/6.1.0/jakarta.servlet-api-6.1.0.jar	398424:1716572121000
+classpath:/root/.m2/repository/org/glassfish/jakarta.faces/4.1.21/jakarta.faces-4.1.21.jar	3249430:1794664132000
+classpath:/root/.m2/repository/jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.jar	26378:1708008216000
+classpath:/root/.m2/repository/org/jboss/weld/servlet/weld-servlet-shaded/6.0.4.Final/weld-servlet-shaded-6.0.4.Final.jar	3536286:1768394654000
+classpath:/root/.m2/repository/org/primefaces/primefaces/16.0.3/primefaces-16.0.3.jar	5591693:1795632084000
+classpath:/root/.m2/repository/org/hibernate/orm/hibernate-core/7.4.17.Final/hibernate-core-7.4.17.Final.jar	15354059:1795089986000
+classpath:/root/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.2.0/jakarta.persistence-api-3.2.0.jar	195939:1712739547000
+classpath:/root/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar	28607:1648723059000
+classpath:/root/.m2/repository/org/hibernate/orm/hibernate-envers/7.4.17.Final/hibernate-envers-7.4.17.Final.jar	639727:1795089986000
+classpath:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar	1223422:1795443067000
