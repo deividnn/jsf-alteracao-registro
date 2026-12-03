@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Context path="/jsf-alteracao-registro"/>
+<!-- Configuração de contexto do Apache Tomcat 11 mantendo o context path original /jsf-alteracao-registro -->
+<Context path="/jsf-alteracao-registro">
+    <!-- Registra o BeanManager do Weld no JNDI do Tomcat para integração completa com CDI 4.1 e Jakarta Faces 4.1 -->
+    <Resource name="BeanManager"
+              auth="Container"
+              type="jakarta.enterprise.inject.spi.BeanManager"
+              factory="org.jboss.weld.resources.ManagerObjectFactory"/>
+</Context>
