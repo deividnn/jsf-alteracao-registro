@@ -1,0 +1,13 @@
+target/
+.git/
+.gitignore
+.gitattributes
+.idea/
+*.iml
+.vscode/
+nb-configuration.xml
+README.md
+scripts/
+docker/
+compose.yaml
+Dockerfile
